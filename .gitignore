@@ -1,0 +1,18 @@
+# MATLAB/Octave artifacts
+*.asv
+*.m~
+*.autosave
+*.fig
+*.mat
+*.mex*
+*.p
+
+# Experiment outputs (do not upload)
+experiment_data_*.mat
+analysis_outputs/
+data_mat/
+experiment_data/
+
+# OS files
+.DS_Store
+Thumbs.db

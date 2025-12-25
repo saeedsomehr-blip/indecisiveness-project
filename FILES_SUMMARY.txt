@@ -1,0 +1,142 @@
+File Summary
+=====
+Files and what they do
+----------------------
+
+README.md
+  Project overview, requirements, and run instructions.
+
+.gitignore
+  Git ignore rules for MATLAB artifacts and generated outputs.
+
+main.m
+  Runs the full experiment pipeline: questionnaire, images, Phase 1 learning, mixed trials, mixed phase, save data, and summary metrics.
+
+runQuestionnaire.m
+  Displays the Frost Indecisiveness questionnaire in Psychtoolbox and returns the total score.
+
+analyze_group.m
+  Group-level analysis across multiple experiment MAT files; fits mixed models and writes Excel outputs.
+
+analyze_subject.m
+  Single-participant analysis; exports trial-level, summary, and stats tables to Excel.
+
+phase1_learning\runPhase1.m
+  Adaptive preference learning loop for Phase 1 (select category/pair, run trial, update model, early stopping).
+
+phase1_learning\checkEarlyStopping.m
+  Phase 1 early-stopping rule based on rank stability and remaining uncertainty.
+
+phase1_learning\initMultiCategoryModel.m
+  Initializes per-category preference models and optional transitive graphs.
+
+phase1_learning\selectCategory.m
+  Chooses which category to sample next using EIG and balancing rules.
+
+phase_mixed\generateMixedTrials.m
+  Builds mixed-phase trials (self + algorithm) per category and shuffles the final list.
+
+phase_mixed\runPhaseMixed.m
+  Runs the full mixed phase, including practice blocks and trial logging.
+
+phase_mixed\runAlgorithmTrial.m
+  Shows the algorithm choice, collects indecision, liking, and agreement ratings.
+
+phase_mixed\runSelfTrial.m
+  Runs one self trial: show pair, collect choice, difficulty, and liking ratings.
+
+preference_model\initPreferenceModel.m
+  Initializes preference model parameters, counters, and tracking fields.
+
+preference_model\selectNextPair.m
+  Chooses the next pair for Phase 1 using EIG, centrality, and repetition penalties.
+
+preference_model\updatePreferenceModel.m
+  Updates mu/sigma after each trial with choice, liking, indecision, and optional transitive updates.
+
+preference_model\computeUncertaintyMatrix.m
+  Pairwise uncertainty proxy used for early-stopping checks.
+
+preference_model\computeGapFromIndecision.m
+  Converts indecision and liking into a winner-loser gap estimate (mean/variance).
+
+preference_model\computeLikingLikelihood.m
+  Maps a 0..100 liking rating into a normalized utility signal.
+
+preference_model\computeObservationInfo.m
+  Returns a constant observation information value for sigma updates.
+
+preference_model\normalizeMu.m
+  Recenters mu to zero mean.
+
+preference_model\regularizeMu.m
+  Clamps mu to a fixed range to avoid runaway values.
+
+transitive_module\initTransitiveGraph.m
+  Initializes the transitive win/loss graph data structure.
+
+transitive_module\applyTransitiveUpdate.m
+  Updates transitive evidence after each choice and increments implied relations.
+
+transitive_module\computeTransitiveSuppression.m
+  Computes a soft suppression weight for transitive evidence.
+
+utils\runOneTrial.m
+  Runs a single Phase 1 trial (choice, indecision, liking, and RTs).
+
+utils\runPracticePhase1.m
+  Practice block before Phase 1 (instructions and self trials).
+
+utils\runPracticePhaseMixed.m
+  Practice block before the mixed phase using clothes images.
+
+utils\runPracticeSelfTrial.m
+  Practice self trial with arrows and slider flow.
+
+utils\runPracticeAlgorithmTrial.m
+  Practice algorithm trial with a thinking cue and agreement slider.
+
+utils\getSliderInput.m
+  Psychtoolbox slider UI for 0..100 ratings with keyboard/mouse control.
+
+utils\drawPromptWithBold.m
+  Draws wrapped prompt text with optional bold keywords.
+
+utils\drawPracticeArrows.m
+  Draws left/right arrows under images during practice.
+
+utils\showFixation.m
+  Displays a fixation cross between trials.
+
+utils\checkForEscape.m
+  Aborts the experiment if the ESC key is pressed.
+
+utils\loadImagesByCategory.m
+  Loads stimulus image paths for the backpack and notebook categories.
+
+utils\loadClothesImages.m
+  Loads ordered clothes images for practice trials.
+
+utils\getClothesPracticePairs.m
+  Selects practice pairs for clothes (supports forced pairs).
+
+utils\generatePairs.m
+  Generates all unique item pairs for a category.
+
+utils\exportPhase1Diagnostics.m
+  Exports Phase 1 diagnostics (rankings, CSVs, heatmaps) when enabled.
+
+utils\exportSubjectToCSV.m
+  Exports one participant MAT file to CSV for external analysis.
+
+questionnaires\frost_indecisiveness_1993.txt
+  Frost Indecisiveness (1993) questionnaire items used by runQuestionnaire.m.
+
+pics\backpack\1.jpg .. 7.jpg
+  Backpack stimulus images (7 items).
+
+pics\notebook\1.jpg .. 7.jpg
+  Notebook stimulus images (7 items).
+
+pics\clothes\1.jpg .. 7.jpg
+  Clothes practice images (7 items).
